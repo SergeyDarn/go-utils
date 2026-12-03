@@ -1,5 +1,5 @@
-// Package colorerror provides useful helper functions to handle errors
-package colorerror
+// Package errorcolor provides useful helper functions to handle errors
+package errorcolor
 
 import (
 	"fmt"
@@ -24,7 +24,7 @@ func HandleDescf(err error, description string, args ...any) {
 }
 
 func Panic(errStr string) {
-	panic(color.Danger(errStr))
+	panic(color.Error(errStr))
 }
 
 func Panicf(errStr string, args ...any) {

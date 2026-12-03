@@ -1,14 +1,14 @@
-// Package log provides helpers for colorful logging
+// Package logcolor provides helpers for colorful logging
 //
 // Depends on charm/lipgloss and charm/log
-package log
+package logcolor
 
 import (
 	"fmt"
 
 	"charm.land/log/v2"
 	"github.com/SergeyDarn/go-utils/color"
-	errorc "github.com/SergeyDarn/go-utils/colorerror"
+	errorc "github.com/SergeyDarn/go-utils/errorcolor"
 )
 
 func Success(text string) {
@@ -28,7 +28,7 @@ func Warnf(text string, args ...any) {
 }
 
 func Error(text string) {
-	log.Error(color.Danger(text))
+	log.Error(color.Error(text))
 }
 
 func Errorf(text string, args ...any) {

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"os"
 
-	errorc "github.com/SergeyDarn/go-utils/colorerror"
+	errorc "github.com/SergeyDarn/go-utils/errorcolor"
 )
 
 func Read[T any](file string) T {
