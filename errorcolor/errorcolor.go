@@ -7,20 +7,20 @@ import (
 	"github.com/SergeyDarn/go-utils/color"
 )
 
-func Handle(err error) {
+func HandleQuick(err error) {
 	if err != nil {
 		Panic(err.Error())
 	}
 }
 
-func HandleDesc(err error, description string) {
+func Handle(err error, description string) {
 	if err != nil {
 		Panic(Prepare(err, description))
 	}
 }
 
-func HandleDescf(err error, description string, args ...any) {
-	HandleDesc(err, fmt.Sprintf(description, args...))
+func Handlef(err error, description string, args ...any) {
+	Handle(err, fmt.Sprintf(description, args...))
 }
 
 func Panic(errStr string) {
