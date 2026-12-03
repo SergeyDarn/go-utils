@@ -51,12 +51,12 @@ func Warnf(text string, args ...any) string {
 	return fmt.Sprintf(Warn(text), args...)
 }
 
-func Danger(text string) string {
+func Error(text string) string {
 	return Red(text)
 }
 
-func Dangerf(text string, args ...any) string {
-	return fmt.Sprintf(Danger(text), args...)
+func Errorf(text string, args ...any) string {
+	return fmt.Sprintf(Error(text), args...)
 }
 
 func Green(text string) string {
