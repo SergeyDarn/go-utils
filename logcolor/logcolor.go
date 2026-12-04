@@ -27,18 +27,18 @@ func Warnf(text string, args ...any) {
 	Warn(fmt.Sprintf(text, args...))
 }
 
-func Error(text string) {
+func ErrorQuick(text string) {
 	log.Error(color.Error(text))
 }
 
-func Errorf(text string, args ...any) {
-	Error(fmt.Sprintf(text, args...))
+func ErrorQuickf(text string, args ...any) {
+	ErrorQuick(fmt.Sprintf(text, args...))
 }
 
-func ErrorDesc(err error, description string) {
-	Error(errorc.Prepare(err, description))
+func Error(err error, description string) {
+	ErrorQuick(errorc.Prepare(err, description))
 }
 
-func ErrorDescf(err error, description string, args ...any) {
-	ErrorDesc(err, fmt.Sprintf(description, args...))
+func Errorf(err error, description string, args ...any) {
+	Error(err, fmt.Sprintf(description, args...))
 }
