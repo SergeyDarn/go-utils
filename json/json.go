@@ -10,11 +10,11 @@ import (
 
 func Read[T any](file string) T {
 	jsonStr, fileErr := os.ReadFile(file)
-	errorc.Handle(fileErr, "error when opening json file")
+	errorc.Handlef(fileErr, "error when opening json file %q", file)
 
 	var parsedJSON T
 	jsonErr := json.Unmarshal(jsonStr, &parsedJSON)
-	errorc.Handle(jsonErr, "error when parsing json file")
+	errorc.Handlef(jsonErr, "error when parsing json file %q", file)
 
 	return parsedJSON
 }
