@@ -3,18 +3,21 @@ package json
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
-
-	errc "github.com/SergeyDarn/go-utils/errorcolor"
 )
 
-func Read[T any](file string) T {
-	jsonStr, fileErr := os.ReadFile(file)
-	errc.Handlef(fileErr, "error when opening json file %q", file)
+func Read[T any](file string) (*T, error) {
+	jsonStr, err := os.ReadFile(file)
+	if err != nil {
+		return nil, fmt.Errorf("error when opening json file %q", file)
+	}
 
 	var parsedJSON T
-	jsonErr := json.Unmarshal(jsonStr, &parsedJSON)
-	errc.Handlef(jsonErr, "error when parsing json file %q", file)
+	err = json.Unmarshal(jsonStr, &parsedJSON)
+	if err != nil {
+		return nil, fmt.Errorf("error when parsing json file %q", file)
+	}
 
-	return parsedJSON
+	return &parsedJSON, nil
 }
