@@ -38,7 +38,7 @@ func AssertEqualSlices[T comparable](t *testing.T, got, want []T, desc string) {
 	t.Helper()
 
 	if slices.Equal(got, want) {
-		t.Errorf("%s: got %v want %v", desc, got, want)
+		t.Errorf("%s: got %v (len %d) want %v (len %d)", desc, got, len(got), want, len(want))
 	}
 }
 
