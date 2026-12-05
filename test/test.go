@@ -17,28 +17,28 @@ func TestPanic(t *testing.T, testName string, functionToTest func()) {
 	t.Errorf("Expected test %s to panic.", testName)
 }
 
-func AssertEqual(t *testing.T, got, want any) {
+func AssertEqual(t *testing.T, got, want any, desc string) {
 	t.Helper()
 
 	switch want.(type) {
 	case string:
 		if got != want {
-			t.Errorf("got %q want %q", got, want)
+			t.Errorf("%s: got %q want %q", desc, got, want)
 		}
 	case int:
 		if got != want {
-			t.Errorf("got %d want %d", got, want)
+			t.Errorf("%s: got %d want %d", desc, got, want)
 		}
 	default:
 		panic("cannot AssertEqual for type other than string or int")
 	}
 }
 
-func AssertEqualSlices[T comparable](t *testing.T, got, want []T) {
+func AssertEqualSlices[T comparable](t *testing.T, got, want []T, desc string) {
 	t.Helper()
 
 	if slices.Equal(got, want) {
-		t.Errorf("got %v want %v", got, want)
+		t.Errorf("%s: got %v want %v", desc, got, want)
 	}
 }
 
@@ -46,11 +46,11 @@ func AssertError(t *testing.T, got, want error) {
 	t.Helper()
 
 	if got == nil {
-		t.Fatal("wanted an error but didn't get one.")
+		t.Fatalf("didn't get an error. want %q", want)
 	}
 
 	if !errors.Is(got, want) {
-		t.Errorf("got error %q want %q", got, want)
+		t.Errorf("got an error %q want %q", got, want)
 	}
 }
 
