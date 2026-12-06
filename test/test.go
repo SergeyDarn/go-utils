@@ -20,17 +20,8 @@ func TestPanic(t *testing.T, testName string, functionToTest func()) {
 func AssertEqual(t *testing.T, got, want any, desc string) {
 	t.Helper()
 
-	switch want.(type) {
-	case string:
-		if got != want {
-			t.Errorf("%s: got %q want %q", desc, got, want)
-		}
-	case int:
-		if got != want {
-			t.Errorf("%s: got %d want %d", desc, got, want)
-		}
-	default:
-		panic("cannot AssertEqual for type other than string or int")
+	if got != want {
+		t.Errorf("%s: got %q want %q", desc, got, want)
 	}
 }
 
